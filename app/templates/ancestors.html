@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{{ g.title }} - 人物祖先查询</h1>
+<form method="get" class="toolbar">
+  <div><label>成员 ID</label><input name="member_id" value="{{ member_id }}"></div>
+  <button type="submit">追溯祖先</button>
+  <a class="btn secondary" href="{{ url_for('dashboard', genealogy_id=g.id) }}">返回</a>
+</form>
+{% if target %}<p class="muted">查询对象：#{{ target.id }} {{ target.name }}</p>{% endif %}
+<table>
+  <tr><th>距离</th><th>ID</th><th>姓名</th><th>性别</th><th>出生年</th><th>代</th></tr>
+  {% for m in rows %}
+  <tr><td>上溯 {{ m.distance }} 代</td><td>{{ m.id }}</td><td>{{ m.name }}</td><td>{{ m.gender }}</td><td>{{ m.birth_year }}</td><td>{{ m.generation }}</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

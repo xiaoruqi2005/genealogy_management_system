@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{{ g.title }} - 人物亲缘关系查询</h1>
+<form method="get" class="toolbar">
+  <div><label>成员 A ID</label><input name="a" value="{{ a }}"></div>
+  <div><label>成员 B ID</label><input name="b" value="{{ b }}"></div>
+  <button type="submit">查询链路</button>
+  <a class="btn secondary" href="{{ url_for('dashboard', genealogy_id=g.id) }}">返回</a>
+</form>
+{% if a and b %}
+  {% if path_members %}
+    <div class="path">
+      {% for m in path_members %}
+        <span class="node">#{{ m.id }} {{ m.name }} 第{{ m.generation }}代</span>
+        {% if not loop.last %}<span>→</span>{% endif %}
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="muted">未找到 30 步以内的亲缘链路。</p>
+  {% endif %}
+{% endif %}
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>我的族谱</h1>
+<div class="grid">
+  <div class="card">
+    <h2>创建族谱</h2>
+    <form method="post">
+      <label>谱名</label>
+      <input name="title" placeholder="李氏族谱" required>
+      <label>姓氏</label>
+      <input name="surname" placeholder="李" required>
+      <label>修谱时间</label>
+      <input name="revision_time" type="date">
+      <p><button type="submit">创建</button></p>
+    </form>
+  </div>
+  {% for g in genealogies %}
+  <div class="card">
+    <h2>{{ g.title }}</h2>
+    <p class="muted">姓氏：{{ g.surname }} | 创建者：{{ g.owner_name }}</p>
+    <p><span class="metric">{{ g.member_count }}</span> 人</p>
+    <a class="btn" href="{{ url_for('dashboard', genealogy_id=g.id) }}">进入</a>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

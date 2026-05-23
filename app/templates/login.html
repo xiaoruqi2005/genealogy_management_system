@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>用户登录</h1>
+<div class="card" style="max-width:420px">
+  <form method="post">
+    <label>用户名</label>
+    <input name="username" required>
+    <label>密码</label>
+    <input name="password" type="password" required>
+    <p><button type="submit">登录</button> <a class="btn secondary" href="{{ url_for('register') }}">注册</a></p>
+  </form>
+</div>
+{% endblock %}

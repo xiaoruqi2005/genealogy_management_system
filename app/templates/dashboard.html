@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{{ g.title }} <span class="muted">({{ g.surname }})</span></h1>
+<p>
+  <a class="btn" href="{{ url_for('members', genealogy_id=g.id) }}">成员管理</a>
+  <a class="btn secondary" href="{{ url_for('tree', genealogy_id=g.id) }}">树形预览</a>
+  <a class="btn secondary" href="{{ url_for('ancestors', genealogy_id=g.id) }}">祖先查询</a>
+  <a class="btn secondary" href="{{ url_for('kinship', genealogy_id=g.id) }}">亲缘链路</a>
+</p>
+<div class="grid">
+  <div class="card"><div class="metric">{{ stats.total_members or 0 }}</div><div class="muted">家族总人数</div></div>
+  <div class="card"><div class="metric">{{ stats.male_count or 0 }}:{{ stats.female_count or 0 }}</div><div class="muted">男女比例</div></div>
+  <div class="card"><div class="metric">{{ stats.male_count or 0 }}/{{ stats.female_count or 0 }}</div><div class="muted">男/女数量</div></div>
+  <div class="card"><div class="metric">{{ stats.generation_count or 0 }}</div><div class="muted">记录代数</div></div>
+</div>
+{% if g.is_owner %}
+<h2>邀请协作者</h2>
+<form method="post" action="{{ url_for('invite', genealogy_id=g.id) }}" class="toolbar">
+  <div><label>用户名</label><input name="username" required></div>
+  <button type="submit">邀请</button>
+</form>
+{% endif %}
+<h2>最近成员</h2>
+<table>
+  <tr><th>ID</th><th>姓名</th><th>性别</th><th>出生年</th><th>卒年</th><th>代</th></tr>
+  {% for m in recent %}
+  <tr><td>{{ m.id }}</td><td>{{ m.name }}</td><td>{{ m.gender }}</td><td>{{ m.birth_year }}</td><td>{{ m.death_year }}</td><td>{{ m.generation }}</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

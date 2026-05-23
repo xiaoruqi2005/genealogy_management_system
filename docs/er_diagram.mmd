@@ -1,0 +1,67 @@
+erDiagram
+    APP_USER ||--o{ GENEALOGY : creates
+    APP_USER ||--o{ GENEALOGY_COLLABORATOR : invited_as
+    GENEALOGY ||--o{ GENEALOGY_COLLABORATOR : has
+    GENEALOGY ||--o{ MEMBER : contains
+    GENEALOGY ||--o{ PARENT_CHILD : records
+    GENEALOGY ||--o{ MARRIAGE : records
+    MEMBER ||--o{ PARENT_CHILD : parent
+    MEMBER ||--o{ PARENT_CHILD : child
+    MEMBER ||--o{ MARRIAGE : husband
+    MEMBER ||--o{ MARRIAGE : wife
+
+    APP_USER {
+        bigint id PK
+        varchar username UK
+        text password_hash
+        timestamptz created_at
+    }
+
+    GENEALOGY {
+        bigint id PK
+        varchar title
+        varchar surname
+        date revision_time
+        bigint owner_user_id FK
+        timestamptz created_at
+        timestamptz updated_at
+    }
+
+    GENEALOGY_COLLABORATOR {
+        bigint genealogy_id PK,FK
+        bigint user_id PK,FK
+        varchar role
+        timestamptz invited_at
+    }
+
+    MEMBER {
+        bigint id PK
+        bigint genealogy_id FK
+        varchar name
+        char gender
+        int birth_year
+        int death_year
+        int generation
+        text biography
+        timestamptz created_at
+        timestamptz updated_at
+    }
+
+    PARENT_CHILD {
+        bigint id PK
+        bigint genealogy_id FK
+        bigint parent_id FK
+        bigint child_id FK
+        varchar relation_type
+        timestamptz created_at
+    }
+
+    MARRIAGE {
+        bigint id PK
+        bigint genealogy_id FK
+        bigint husband_id FK
+        bigint wife_id FK
+        int marriage_year
+        int divorce_year
+        timestamptz created_at
+    }

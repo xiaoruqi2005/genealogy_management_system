@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{{ g.title }} - 树形预览</h1>
+<form method="get" class="toolbar">
+  <div><label>根成员 ID</label><input name="root_id" value="{{ root_id }}"></div>
+  <button type="submit">查看分支</button>
+  <a class="btn secondary" href="{{ url_for('dashboard', genealogy_id=g.id) }}">返回</a>
+</form>
+<div class="card">
+  {% for row in rows %}
+    <div class="tree-row" style="padding-left: {{ row.depth * 28 }}px;">
+      {% if row.depth > 0 %}└─{% endif %} #{{ row.id }} {{ row.name }} / 第{{ row.generation }}代 / {{ row.birth_year or '?' }}
+    </div>
+  {% else %}
+    <p class="muted">暂无可展示成员。</p>
+  {% endfor %}
+</div>
+{% endblock %}

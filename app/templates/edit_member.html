@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>编辑成员 #{{ m.id }}</h1>
+<div class="card">
+  <form method="post">
+    <div class="grid">
+      <div><label>姓名</label><input name="name" value="{{ m.name }}" required></div>
+      <div><label>性别</label><select name="gender">
+        <option value="M" {% if m.gender == 'M' %}selected{% endif %}>男</option>
+        <option value="F" {% if m.gender == 'F' %}selected{% endif %}>女</option>
+        <option value="O" {% if m.gender == 'O' %}selected{% endif %}>其他</option>
+      </select></div>
+      <div><label>出生年</label><input name="birth_year" type="number" value="{{ m.birth_year or '' }}"></div>
+      <div><label>卒年</label><input name="death_year" type="number" value="{{ m.death_year or '' }}"></div>
+      <div><label>辈分/代数</label><input name="generation" type="number" min="1" value="{{ m.generation }}" required></div>
+    </div>
+    <label>生平简介</label>
+    <textarea name="biography">{{ m.biography or '' }}</textarea>
+    <p><button type="submit">保存修改</button> <a class="btn secondary" href="{{ url_for('members', genealogy_id=g.id) }}">返回</a></p>
+  </form>
+</div>
+{% endblock %}

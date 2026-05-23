@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>用户注册</h1>
+<div class="card" style="max-width:420px">
+  <form method="post">
+    <label>用户名</label>
+    <input name="username" required>
+    <label>密码</label>
+    <input name="password" type="password" required>
+    <p><button type="submit">创建账号</button></p>
+  </form>
+</div>
+{% endblock %}
